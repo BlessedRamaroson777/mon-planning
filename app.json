@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Mon planning",
+    "slug": "mon-planning",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.blessed.monplanning",
+      "permissions": [
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.blessed.monplanning"
+    },
+    "plugins": [
+      "expo-notifications"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "96ac214d-3571-4fb7-aea4-a850c7aa33a0"
+      }
+    }
+  }
+}
