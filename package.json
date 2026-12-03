@@ -2,12 +2,18 @@
   "name": "mon-planning",
   "version": "1.0.0",
   "main": "node_modules/expo/AppEntry.js",
-  "scripts": { "start": "expo start", "android": "expo start --android" },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android"
+  },
   "dependencies": {
-    "expo": "~53.0.0",
-    "expo-notifications": "~0.31.0",
+    "@expo/vector-icons": "^14.1.0",
     "@react-native-async-storage/async-storage": "2.1.2",
+    "expo": "~53.0.0",
+    "expo-asset": "~11.1.7",
+    "expo-font": "~13.3.2",
+    "expo-notifications": "~0.31.0",
     "react": "19.0.0",
-    "react-native": "0.79.2"
+    "react-native": "0.79.6"
   }
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Platform, Modal, StatusBar, AppState, Linking, Share } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
+import { Ionicons } from '@expo/vector-icons';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowAlert: true, shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
@@ -116,7 +117,7 @@ function TaskModal({ task, onSave, onDelete, onClose }) {
   const ok = title.trim() && (time === '' || validT(time)) && days.length > 0;
   return (
     <Modal animationType="slide" transparent onRequestClose={onClose}>
-      <View style={s.ov}><View style={s.sheet}>
+      <View style={s.ov}><View style={[s.sheet, { paddingBottom: 64 }]}>
         <Text style={s.h2}>{task ? 'Modifier la tâche' : 'Nouvelle tâche'}</Text>
         <TextInput style={s.in} placeholder="Titre" placeholderTextColor="#888" value={title} onChangeText={setTitle} />
         <TextInput style={s.in} placeholder="Heure (ex : 05:30) — vide = sans heure" placeholderTextColor="#888" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
@@ -156,7 +157,7 @@ function ExcModal({ date, tasks, exc, setExc, onClose }) {
   };
   return (
     <Modal animationType="slide" transparent onRequestClose={onClose}>
-      <View style={s.ov}><ScrollView style={s.sheet}>
+      <View style={s.ov}><ScrollView style={s.sheet} contentContainerStyle={{ paddingBottom: 64 }}>
         <Text style={s.h2}>Exception · {JOURS[date.getDay()]} {date.getDate()} {MOIS[date.getMonth()]}</Text>
         {mine.map((e) => (
           <View key={e.id} style={[s.row, { justifyContent: 'space-between', marginBottom: 6 }]}>
@@ -200,7 +201,7 @@ function EventModal({ ev, defDate, onSave, onDelete, onClose, onAddType, onDelTy
   const ok = title.trim() && dOk && (time === '' || validT(time));
   return (
     <Modal animationType="slide" transparent onRequestClose={onClose}>
-      <View style={s.ov}><ScrollView style={s.sheet}>
+      <View style={s.ov}><ScrollView style={s.sheet} contentContainerStyle={{ paddingBottom: 64 }}>
         <Text style={s.h2}>{ev ? 'Modifier l’événement' : 'Nouvel événement'}</Text>
         <View style={s.row}>
           {Object.keys(ICONS).map((t) => <Chip key={t} label={ic(t) + ' ' + t} on={type === t} onPress={() => setType(t)} onLong={BASE_TYPES.includes(t) ? undefined : () => { onDelType(t); if (type === t) setType('Autre'); }} />)}
@@ -433,9 +434,9 @@ export default function App() {
         )}
       </ScrollView>
       <View style={s.tabs}>
-        {[['today', '📅', 'Aujourd’hui'], ['week', '🔁', 'Semaine'], ['month', '🗓️', 'Mois'], ['ev', '📌', 'Événements'], ['set', '⚙️', 'Réglages']].map(([k, ic, l]) => (
+        {[['today', 'calendar-outline', 'Aujourd’hui'], ['week', 'repeat-outline', 'Semaine'], ['month', 'grid-outline', 'Mois'], ['ev', 'bookmark-outline', 'Événements'], ['set', 'settings-outline', 'Réglages']].map(([k, icn, l]) => (
           <TouchableOpacity key={k} style={s.tab} onPress={() => setTab(k)}>
-            <Text style={{ fontSize: 20 }}>{ic}</Text>
+            <Ionicons name={icn} size={22} color={tab === k ? '#ef6b5b' : '#a29f96'} />
             <Text style={[s.tabT, tab === k && { color: '#ef6b5b' }]}>{l}</Text>
           </TouchableOpacity>
         ))}
@@ -470,7 +471,7 @@ const s = StyleSheet.create({
   sheet: { backgroundColor: '#222120', padding: 18, borderTopLeftRadius: 22, borderTopRightRadius: 22, maxHeight: '85%' },
   dh: { width: '13.4%', textAlign: 'center', color: '#a29f96', fontSize: 12 },
   cell: { width: '13.4%', aspectRatio: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 10 },
-  tabs: { flexDirection: 'row', backgroundColor: '#222120', paddingBottom: Platform.OS === 'ios' ? 22 : 8, paddingTop: 8 },
+  tabs: { flexDirection: 'row', backgroundColor: '#222120', paddingBottom: Platform.OS === 'ios' ? 22 : 28, paddingTop: 8 },
   tab: { flex: 1, alignItems: 'center' },
   tabT: { color: '#a29f96', fontSize: 10, marginTop: 2 },
 });

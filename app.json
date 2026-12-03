@@ -16,7 +16,9 @@
       "bundleIdentifier": "com.blessed.monplanning"
     },
     "plugins": [
-      "expo-notifications"
+      "expo-notifications",
+      "expo-asset",
+      "expo-font"
     ],
     "extra": {
       "eas": {
